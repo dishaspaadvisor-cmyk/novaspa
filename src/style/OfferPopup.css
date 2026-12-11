@@ -1,0 +1,249 @@
+
+.offer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  backdrop-filter: blur(5px);
+}
+
+.offer-popup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  width: min(860px, 100%);
+  min-height: 500px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  background: #fffaf2;
+  border-radius: 18px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+  animation: offerAppear 0.4s ease;
+}
+
+@keyframes offerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Close Button */
+.offer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* Top Image */
+.offer-popup-image {
+  min-height: 100%;
+  background-image:
+    linear-gradient(
+      rgba(20, 30, 20, 0.15),
+      rgba(20, 30, 20, 0.65)
+    ),
+    url('/Image/Services/7.png');
+  background-position: top;
+  background-size: cover;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 22px;
+}
+
+.offer-popup-image-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+/* Content */
+.offer-content {
+  align-self: center;
+  padding: clamp(28px, 5vw, 52px);
+  text-align: center;
+}
+
+.offer-tag {
+  color: #a17a38;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.offer-content h2 {
+  color: #263b2d;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.15;
+  margin: 16px 0 12px;
+}
+
+.offer-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Price */
+.offer-price {
+  background: #f1eadc;
+  border: 1px dashed #b28a48;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.offer-price span {
+  color: #6b705f;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.offer-price strong {
+  color: #9b7130;
+  font-family: Georgia, serif;
+  font-size: 42px;
+}
+
+.offer-note {
+  color: #888;
+  font-size: 11px;
+  margin: 12px 0 18px;
+}
+
+/* Call & WhatsApp */
+.offer-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.offer-buttons a {
+  flex: 1;
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.offer-call-btn {
+  background: #263b2d;
+}
+
+.offer-call-btn:hover {
+  background: #a17a38;
+}
+
+.offer-whatsapp-btn {
+  background: #25a85a;
+}
+
+.offer-whatsapp-btn:hover {
+  background: #168b48;
+}
+
+.offer-footer {
+  color: #999;
+  font-size: 11px;
+  margin: 17px 0 0;
+}
+
+/* Mobile and narrow tablets */
+@media (max-width: 640px) {
+  .offer-overlay {
+    padding: 12px;
+  }
+
+  .offer-popup {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(420px, 100%);
+    min-height: 0;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 14px;
+  }
+
+  .offer-popup-image {
+    min-height: 0;
+    height: clamp(190px, 38vh, 280px);
+    height: clamp(190px, 38dvh, 280px);
+    padding: 16px;
+    object-position: top;
+  }
+
+  .offer-content {
+    padding: 22px clamp(16px, 5vw, 24px);
+  }
+
+  .offer-content h2 {
+    font-size: clamp(23px, 6vw, 28px);
+    margin: 10px 0 8px;
+  }
+
+  .offer-description {
+    margin-bottom: 14px;
+  }
+
+  .offer-price {
+    padding: 10px;
+  }
+
+  .offer-price strong {
+    font-size: 34px;
+  }
+
+  .offer-note {
+    margin: 10px 0 14px;
+  }
+
+  .offer-footer {
+    margin-top: 12px;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 640px) {
+  .offer-popup-image {
+    height: 145px;
+  }
+
+  .offer-content {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}

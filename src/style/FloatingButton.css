@@ -1,0 +1,80 @@
+
+.floating-buttons {
+  position: fixed;
+  right: 25px;
+  bottom: 35px;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.float-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-width: 145px;
+  padding: 15px 20px;
+
+  color: #fff;
+  text-decoration: none;
+
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+
+  transition: all 0.3s ease;
+}
+
+.float-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Call Button */
+.call-btn {
+  background: #26382e;
+  border: 1px solid #c6a66b;
+}
+
+.call-btn:hover {
+  background: #c6a66b;
+  color: #fff;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  background: #25D366;
+  border: 1px solid #25D366;
+}
+
+.whatsapp-btn:hover {
+  background: #1da851;
+  border-color: #1da851;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .floating-buttons {
+    right: 15px;
+    bottom: 20px;
+    gap: 12px;
+  }
+
+  .float-btn {
+    min-width: 125px;
+    padding: 13px 15px;
+    font-size: 12px;
+  }
+
+  .float-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+}
